@@ -28,7 +28,7 @@ exports.savingTrade = async (req, res) => {
         // Create a new trade mirror record using data from the request body
         const tradeMirror = await TradeMirror.create(reqBody);
 
-        res.status(201).json(tradeMirror);
+        res.status(201).json({ data: tradeMirror });
     } catch (error) {
         console.error('Error:', error);
         res.status(500).json({ error: 'Server error :' + error });
@@ -51,7 +51,7 @@ exports.getAllTrades = async (req, res) => {
         // Retrieve data based on the query options
         const tradeMirrorData = await TradeMirror.findAll(queryOptions);
 
-        res.status(200).json(tradeMirrorData);
+        res.status(200).json({ data: tradeMirrorData });
     } catch (error) {
         console.error('Error:', error);
         res.status(500).json({ error: 'Server error' });
@@ -83,7 +83,7 @@ exports.updateData = async (req, res) => {
         });
 
         if (updatedCount === 0) {
-            return res.status(200).json({ message: 'Trade mirror record not found' });
+            return res.status(200).json({ message: 'record not found' });
         }
         res.status(200).json({ message: 'updated successfully' });
 

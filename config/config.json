@@ -1,23 +1,5 @@
 {
-  "development": {
-    "username": "postgres",
-    "password": null,
-    "database": "tradebridge",
-    "host": "localhost",
-    "dialect": "postgres"
-  },
-  "test": {
-    "username": "postgres",
-    "password": null,
-    "database": "tradebridge",
-    "host": "localhost",
-    "dialect": "postgres"
-  },
-  "production": {
-    "username": "root",
-    "password": null,
-    "database": "database_production",
-    "host": "127.0.0.1",
-    "dialect": "postgres"
-  }
+  "development": { "use_env_variable": "DATABASE_URL", "dialect": "postgres" },
+  "test": { "use_env_variable": "DATABASE_URL", "dialect": "postgres" },
+  "production": { "use_env_variable": "DATABASE_URL", "dialect": "postgres" }
 }
